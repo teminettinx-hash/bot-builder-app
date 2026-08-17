@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?android:attr/colorBackground">
+
+    <include layout="@layout/partial_toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/bottom_nav_height">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/margin_mobile">
+
+            <!-- Status row -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Card.Surface"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_lg">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <View
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:background="@drawable/bg_status_dot"
+                        android:layout_marginEnd="@dimen/space_sm" />
+                    <TextView
+                        style="@style/Text.BodyLg"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Currently connected to Telegram API" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/Text.TitleLg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bot Integration" />
+            <TextView
+                style="@style/Text.BodyMd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_md"
+                android:text="Update your authentication credentials to sync with messaging platforms." />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/InputLayout.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Bot Token"
+                app:passwordToggleEnabled="true"
+                android:layout_marginBottom="@dimen/space_xs">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/input_bot_token"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPassword"
+                    android:hint="Enter your API token" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                style="@style/Text.LabelSm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_md"
+                android:text="Never share your token with anyone. Keep it secure like a password." />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_save_verify"
+                style="@style/Button.Primary.Pill"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_sm"
+                app:icon="@drawable/ic_check"
+                android:text="Save &amp; Verify" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_disconnect"
+                style="@style/Button.Text.Error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Disconnect Account" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/partial_bottom_nav" />
+
+</LinearLayout>

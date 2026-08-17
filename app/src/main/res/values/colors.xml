@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="error">#BA1A1A</color>
+    <color name="on_background">#1B1B20</color>
+    <color name="inverse_primary">#BCC2FF</color>
+    <color name="outline">#767681</color>
+    <color name="on_tertiary">#FFFFFF</color>
+    <color name="on_tertiary_container">#4D3E00</color>
+    <color name="surface_container_low">#F5F2F9</color>
+    <color name="tertiary_container">#C5A948</color>
+    <color name="secondary_container">#E2E0F8</color>
+    <color name="on_error_container">#93000A</color>
+    <color name="surface_variant">#E4E1E8</color>
+    <color name="error_container">#FFDAD6</color>
+    <color name="primary">#4F5798</color>
+    <color name="primary_container">#676FB3</color>
+    <color name="inverse_surface">#303035</color>
+    <color name="on_secondary_container">#636376</color>
+    <color name="surface_container_highest">#E4E1E8</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="surface_container">#F0EDF3</color>
+    <color name="tertiary">#725C00</color>
+    <color name="on_surface">#1B1B20</color>
+    <color name="background">#FBF8FF</color>
+    <color name="on_surface_variant">#464650</color>
+    <color name="surface_container_high">#EAE7ED</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="surface_container_lowest">#FFFFFF</color>
+    <color name="on_primary_container">#FFFBFF</color>
+    <color name="inverse_on_surface">#F2EFF6</color>
+    <color name="surface_bright">#FBF8FF</color>
+    <color name="outline_variant">#C7C5D2</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="surface">#FBF8FF</color>
+    <color name="surface_dim">#DCD9DF</color>
+    <color name="secondary">#5D5D70</color>
+
+    <!-- App background used behind screens (matches [#EDEEF7] used across the mockups) -->
+    <color name="app_bg">#EDEEF7</color>
+</resources>

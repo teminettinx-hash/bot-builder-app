@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?android:attr/colorBackground">
+
+    <include layout="@layout/partial_toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/margin_mobile">
+
+            <TextView
+                android:id="@+id/recipients_count"
+                style="@style/Text.BodyMd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_md"
+                android:text="128 recipients will receive this message" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Card.Surface"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_xs">
+                <EditText
+                    android:id="@+id/input_broadcast_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minLines="8"
+                    android:gravity="top"
+                    android:background="@android:color/transparent"
+                    android:inputType="textMultiLine"
+                    android:hint="Type your message to all users..." />
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/char_count"
+                style="@style/Text.LabelSm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:layout_marginBottom="@dimen/space_lg"
+                android:text="0 characters" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_send_broadcast"
+                style="@style/Button.Primary.Pill"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Send Broadcast" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>
