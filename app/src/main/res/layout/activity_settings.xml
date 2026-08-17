@@ -60,11 +60,11 @@
                 android:text="Update your authentication credentials to sync with messaging platforms." />
 
             <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layout_bot_token"
                 style="@style/InputLayout.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Bot Token"
-                app:passwordToggleEnabled="true"
                 android:layout_marginBottom="@dimen/space_xs">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/input_bot_token"
@@ -87,7 +87,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/space_sm"
-                app:icon="@drawable/ic_check"
                 android:text="Save &amp; Verify" />
 
             <com.google.android.material.button.MaterialButton

@@ -2,8 +2,10 @@ package com.botbuilder.app.ui.settings
 
 import android.os.Bundle
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import com.botbuilder.app.R
 import com.botbuilder.app.ui.BaseNavActivity
+import com.google.android.material.textfield.TextInputLayout
 
 class SettingsActivity : BaseNavActivity() {
 
@@ -17,6 +19,15 @@ class SettingsActivity : BaseNavActivity() {
 
         setupToolbar(findViewById(R.id.toolbar))
         setupBottomNav(findViewById(R.id.bottom_nav))
+
+        // Password-toggle (eye icon) and button icon set here in Kotlin rather
+        // than via XML app: attributes — see BaseNavActivity's class comment
+        // for why.
+        findViewById<TextInputLayout>(R.id.layout_bot_token).endIconMode =
+            TextInputLayout.END_ICON_PASSWORD_TOGGLE
+
+        findViewById<com.google.android.material.button.MaterialButton>(R.id.btn_save_verify)
+            .icon = ContextCompat.getDrawable(this, R.drawable.ic_check)
 
         // UI-only for now: no real token verification against Telegram yet —
         // that lands with the core app logic.

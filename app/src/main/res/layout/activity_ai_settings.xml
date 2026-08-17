@@ -66,11 +66,11 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layout_api_key"
                 style="@style/InputLayout.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="API Key"
-                app:passwordToggleEnabled="true"
                 android:layout_marginBottom="@dimen/space_md">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/input_api_key"

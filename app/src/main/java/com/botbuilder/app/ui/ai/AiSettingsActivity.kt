@@ -8,6 +8,7 @@ import android.widget.Toast
 import com.botbuilder.app.R
 import com.botbuilder.app.ui.BaseNavActivity
 import com.google.android.material.slider.Slider
+import com.google.android.material.textfield.TextInputLayout
 
 class AiSettingsActivity : BaseNavActivity() {
 
@@ -21,6 +22,11 @@ class AiSettingsActivity : BaseNavActivity() {
 
         setupToolbar(findViewById(R.id.toolbar))
         setupBottomNav(findViewById(R.id.bottom_nav))
+
+        // Password-toggle (eye icon) set here in Kotlin rather than via an
+        // XML app: attribute — see BaseNavActivity's class comment for why.
+        findViewById<TextInputLayout>(R.id.layout_api_key).endIconMode =
+            TextInputLayout.END_ICON_PASSWORD_TOGGLE
 
         val providers = listOf("OpenAI", "Gemini", "Anthropic", "OpenRouter", "Custom")
         val dropdown = findViewById<AutoCompleteTextView>(R.id.dropdown_provider)
