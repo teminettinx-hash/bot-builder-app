@@ -60,6 +60,10 @@ configurations.all {
     resolutionStrategy {
         force("androidx.activity:activity:1.7.2")
         force("androidx.activity:activity-ktx:1.7.2")
+        force("com.google.android.material:material:1.10.0")
+        force("androidx.coordinatorlayout:coordinatorlayout:1.2.0")
+        force("androidx.appcompat:appcompat:1.6.1")
+        force("androidx.appcompat:appcompat-resources:1.6.1")
     }
 }
 
