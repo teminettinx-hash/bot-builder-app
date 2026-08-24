@@ -30,12 +30,14 @@
                 android:gravity="center_vertical"
                 android:layout_marginBottom="@dimen/space_lg">
                 <TextView
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:background="@drawable/bg_icon_badge"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_avatar_circle"
                     android:gravity="center"
-                    android:textSize="22sp"
-                    android:text="🙂"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="?attr/colorOnPrimary"
+                    android:text="JD"
                     android:layout_marginEnd="@dimen/space_md" />
                 <LinearLayout
                     android:layout_width="0dp"
@@ -46,6 +48,59 @@
                     <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@mybot" />
                 </LinearLayout>
             </LinearLayout>
+
+            <!-- Current Plan -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Card.Surface"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_lg">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="@dimen/space_sm">
+                        <TextView
+                            style="@style/Text.LabelSm"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="CURRENT PLAN" />
+                        <TextView
+                            style="@style/Text.LabelSm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="?attr/colorPrimary"
+                            android:background="@drawable/bg_pill_outline"
+                            android:paddingHorizontal="@dimen/space_sm"
+                            android:paddingVertical="2dp"
+                            android:text="FREE PLAN" />
+                    </LinearLayout>
+                    <TextView
+                        style="@style/Text.BodyMd"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Message Usage — 450 / 1,000" />
+                    <ProgressBar
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:max="1000"
+                        android:progress="450" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/Text.LabelLg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_sm"
+                android:text="Account Settings" />
 
             <com.google.android.material.card.MaterialCardView
                 style="@style/Card.Surface"
@@ -65,6 +120,13 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <TextView
+                style="@style/Text.LabelLg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_sm"
+                android:text="Support" />
+
             <com.google.android.material.card.MaterialCardView
                 style="@style/Card.Surface"
                 android:layout_width="match_parent"
@@ -81,6 +143,44 @@
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/space_lg"
+                android:layout_marginBottom="@dimen/space_md">
+                <TextView
+                    android:id="@+id/link_privacy"
+                    style="@style/Text.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="?attr/colorPrimary"
+                    android:padding="@dimen/space_xs"
+                    android:text="Privacy Policy" />
+                <TextView
+                    style="@style/Text.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="  ·  " />
+                <TextView
+                    android:id="@+id/link_terms"
+                    style="@style/Text.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="?attr/colorPrimary"
+                    android:padding="@dimen/space_xs"
+                    android:text="Terms of Service" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_logout"
+                style="@style/Button.Text.Error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_md"
+                android:text="Log Out" />
 
             <TextView
                 style="@style/Text.LabelSm"

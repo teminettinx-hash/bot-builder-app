@@ -19,7 +19,8 @@ class FileLinksActivity : BaseNavActivity() {
     // sub-screen (reached only via the back arrow), same as Broadcast.
 
     private val items = mutableListOf(
-        TwoLineItem("Free ebook", "Payload: ebook1")
+        TwoLineItem("Product Catalog", "Full list of 2024 items with pricing — catalog_v2_final.pdf", R.drawable.ic_description),
+        TwoLineItem("Setup Guide", "Step-by-step onboarding for new clients — onboarding-docs.google.com/...", R.drawable.ic_description)
     )
     private lateinit var adapter: TwoLineListAdapter
 
@@ -29,6 +30,12 @@ class FileLinksActivity : BaseNavActivity() {
 
         setupToolbar(findViewById(R.id.toolbar))
         findViewById<View>(R.id.bottom_nav).visibility = View.GONE
+
+        findViewById<android.widget.TextView>(R.id.list_subtitle).apply {
+            text = "Manage and share direct access to your documentation and assets."
+            visibility = View.VISIBLE
+        }
+        findViewById<android.widget.TextView>(R.id.empty_state).text = "No links yet"
 
         val recycler = findViewById<androidx.recyclerview.widget.RecyclerView>(R.id.recycler_list)
         recycler.layoutManager = LinearLayoutManager(this)
@@ -55,20 +62,20 @@ class FileLinksActivity : BaseNavActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(padding, padding, padding, padding)
         }
-        val labelInput = EditText(this).apply { hint = "Label (e.g. Price List)" }
-        val urlInput = EditText(this).apply { hint = "File URL (https://...)" }
-        val captionInput = EditText(this).apply { hint = "Caption (optional)" }
+        val labelInput = EditText(this).apply { hint = "Link Name" }
+        val urlInput = EditText(this).apply { hint = "File URL" }
+        val captionInput = EditText(this).apply { hint = "Caption" }
         container.addView(labelInput)
         container.addView(urlInput)
         container.addView(captionInput)
 
         AlertDialog.Builder(this)
-            .setTitle("Add File Link")
+            .setTitle("Add New Link")
             .setView(container)
             .setPositiveButton("Add") { _, _ ->
                 val label = labelInput.text.toString().ifBlank { "Untitled" }
                 val url = urlInput.text.toString().ifBlank { "No URL set" }
-                items.add(0, TwoLineItem(label, url))
+                items.add(0, TwoLineItem(label, url, R.drawable.ic_description))
                 adapter.notifyItemInserted(0)
                 updateEmptyState()
             }

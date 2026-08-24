@@ -40,8 +40,8 @@ class BroadcastActivity : BaseNavActivity() {
                     return@setOnClickListener
                 }
                 AlertDialog.Builder(this)
-                    .setTitle("Send broadcast?")
-                    .setMessage("This will be sent to 128 recipients once bot logic is connected.")
+                    .setTitle("Ready to send?")
+                    .setMessage("128 recipients will receive this broadcast once bot logic is connected.")
                     .setPositiveButton("Send") { _, _ ->
                         Toast.makeText(this, "Queued (connects once core logic is added)", Toast.LENGTH_SHORT).show()
                         messageInput.setText("")

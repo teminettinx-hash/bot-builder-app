@@ -17,14 +17,15 @@ class BotCommandsActivity : BaseNavActivity() {
     override val bottomNavTabId = R.id.nav_replies
 
     private val items = mutableListOf(
-        TwoLineItem("/start", "Welcomes new users"),
-        TwoLineItem("/help", "Shows available commands")
+        TwoLineItem("/price", "Check our latest pricing", R.drawable.ic_payments),
+        TwoLineItem("/hours", "View business hours", R.drawable.ic_schedule),
+        TwoLineItem("/support", "Contact a human agent", R.drawable.ic_help)
     )
     private lateinit var adapter: TwoLineListAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_list_screen)
+        setContentView(R.layout.activity_bot_commands)
 
         setupToolbar(findViewById(R.id.toolbar))
         setupBottomNav(findViewById(R.id.bottom_nav))
@@ -54,9 +55,9 @@ class BotCommandsActivity : BaseNavActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(padding, padding, padding, padding)
         }
-        val commandInput = EditText(this).apply { hint = "Command (e.g. price)" }
-        val descriptionInput = EditText(this).apply { hint = "What does this command do?" }
-        val answerInput = EditText(this).apply { hint = "The response the bot sends" }
+        val commandInput = EditText(this).apply { hint = "Command Name (e.g. price)" }
+        val descriptionInput = EditText(this).apply { hint = "Description" }
+        val answerInput = EditText(this).apply { hint = "Bot Answer" }
         container.addView(commandInput)
         container.addView(descriptionInput)
         container.addView(answerInput)
@@ -67,7 +68,7 @@ class BotCommandsActivity : BaseNavActivity() {
             .setPositiveButton("Add") { _, _ ->
                 val command = commandInput.text.toString().trim().removePrefix("/").ifBlank { "command" }
                 val description = descriptionInput.text.toString().ifBlank { "No description" }
-                items.add(0, TwoLineItem("/$command", description))
+                items.add(0, TwoLineItem("/$command", description, R.drawable.ic_code))
                 adapter.notifyItemInserted(0)
                 updateEmptyState()
             }

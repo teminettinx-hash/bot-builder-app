@@ -49,21 +49,70 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <TextView style="@style/Text.TitleLg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_sm" android:text="Provider" />
+            <TextView
+                style="@style/Text.HeadlineLg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_md"
+                android:text="Automated Intelligence" />
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/InputLayout.Outlined"
+            <TextView
+                style="@style/Text.TitleLg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_sm"
+                android:text="Intelligence Provider" />
+
+            <!-- Provider picker: 2x2 grid, matching OpenAI / Gemini / Anthropic / OpenRouter -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Provider"
-                android:layout_marginBottom="@dimen/space_md">
-                <AutoCompleteTextView
-                    android:id="@+id/dropdown_provider"
-                    android:layout_width="match_parent"
+                android:orientation="horizontal"
+                android:layout_marginBottom="@dimen/space_xs">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_provider_openai"
+                    style="@style/Button.Outlined.Pill"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:inputType="none"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="@dimen/space_sm"
+                    android:text="OpenAI" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_provider_gemini"
+                    style="@style/Button.Primary.Pill"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:text="Gemini" />
-            </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="@dimen/space_md">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_provider_anthropic"
+                    style="@style/Button.Outlined.Pill"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="@dimen/space_sm"
+                    android:text="Anthropic" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_provider_openrouter"
+                    style="@style/Button.Outlined.Pill"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="OpenRouter" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Text.TitleLg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_sm"
+                android:text="API Credentials" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layout_api_key"
@@ -83,7 +132,7 @@
                 style="@style/InputLayout.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Model"
+                android:hint="Model Identifier"
                 android:layout_marginBottom="@dimen/space_md">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/input_model"
@@ -98,7 +147,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="?attr/colorOnSurface"
-                android:text="Temperature: 0.7" />
+                android:text="Creativity (Temperature): 0.7" />
             <com.google.android.material.slider.Slider
                 android:id="@+id/slider_temperature"
                 android:layout_width="match_parent"
@@ -106,24 +155,51 @@
                 android:valueFrom="0"
                 android:valueTo="1"
                 android:stepSize="0.1"
-                android:value="0.7"
-                android:layout_marginBottom="@dimen/space_md" />
+                android:value="0.7" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="@dimen/space_md">
+                <TextView
+                    style="@style/Text.LabelSm"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Precise" />
+                <TextView
+                    style="@style/Text.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:text="Creative" />
+            </LinearLayout>
 
-            <TextView style="@style/Text.TitleLg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_sm" android:text="System Prompt" />
+            <TextView style="@style/Text.TitleLg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_sm" android:text="Core Instructions" />
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/InputLayout.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Describe the AI's personality and rules"
-                android:layout_marginBottom="@dimen/space_lg">
+                android:layout_marginBottom="@dimen/space_xs">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/input_system_prompt"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minLines="5"
                     android:gravity="top"
-                    android:inputType="textMultiLine" />
+                    android:inputType="textMultiLine"
+                    android:maxLength="2000" />
             </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/char_count_prompt"
+                style="@style/Text.LabelSm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:layout_marginBottom="@dimen/space_lg"
+                android:text="0 / 2000 characters" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_save_ai"

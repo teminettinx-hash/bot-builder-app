@@ -20,13 +20,37 @@
             android:orientation="vertical"
             android:padding="@dimen/margin_mobile">
 
-            <TextView
-                android:id="@+id/recipients_count"
-                style="@style/Text.BodyMd"
+            <!-- Recipients badge -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/space_md"
-                android:text="128 recipients will receive this message" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_pill_outline"
+                android:paddingHorizontal="@dimen/space_md"
+                android:paddingVertical="@dimen/space_xs"
+                android:layout_marginBottom="@dimen/space_lg">
+                <TextView
+                    android:id="@+id/recipients_count"
+                    style="@style/Text.LabelLg"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="?attr/colorOnSurface"
+                    android:text="128 Recipients" />
+                <TextView
+                    style="@style/Text.LabelSm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_xs"
+                    android:text="(Capped at 50 on Free)" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Text.TitleLg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_sm"
+                android:text="Broadcast Content" />
 
             <com.google.android.material.card.MaterialCardView
                 style="@style/Card.Surface"
@@ -58,7 +82,30 @@
                 style="@style/Button.Primary.Pill"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_lg"
                 android:text="Send Broadcast" />
+
+            <!-- Previous broadcasts empty state -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:alpha="0.5"
+                android:paddingVertical="@dimen/space_lg">
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginBottom="@dimen/space_sm"
+                    android:src="@drawable/ic_history"
+                    android:tint="?attr/colorOnSurfaceVariant" />
+                <TextView
+                    style="@style/Text.BodyMd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Previous broadcasts will appear here" />
+            </LinearLayout>
 
         </LinearLayout>
     </ScrollView>

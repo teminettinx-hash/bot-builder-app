@@ -23,6 +23,13 @@
             android:padding="@dimen/margin_mobile">
 
             <!-- Status row -->
+            <TextView
+                style="@style/Text.LabelSm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_xs"
+                android:text="API STATUS" />
+
             <com.google.android.material.card.MaterialCardView
                 style="@style/Card.Surface"
                 android:layout_width="match_parent"
@@ -46,6 +53,13 @@
                         android:text="Currently connected to Telegram API" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/Text.HeadlineLg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_md"
+                android:text="System Configuration" />
 
             <TextView
                 style="@style/Text.TitleLg"
@@ -94,7 +108,76 @@
                 style="@style/Button.Text.Error"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_lg"
                 android:text="Disconnect Account" />
+
+            <TextView
+                style="@style/Text.TitleLg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_sm"
+                android:text="Preferences" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Card.Surface"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingBottom="@dimen/space_md">
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_marginEnd="@dimen/space_md"
+                            android:src="@drawable/ic_notifications"
+                            android:tint="?attr/colorPrimary" />
+                        <TextView
+                            style="@style/Text.BodyLg"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Error Alerts" />
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_error_alerts"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_marginEnd="@dimen/space_md"
+                            android:src="@drawable/ic_history"
+                            android:tint="?attr/colorPrimary" />
+                        <TextView
+                            style="@style/Text.BodyLg"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Auto-Archive Logs" />
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_auto_archive"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="false" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
     </ScrollView>

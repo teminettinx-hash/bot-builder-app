@@ -22,7 +22,36 @@
             android:orientation="vertical"
             android:padding="@dimen/margin_mobile">
 
-            <!-- Current plan -->
+            <!-- Usage Limits -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="@dimen/space_xs">
+                <TextView
+                    style="@style/Text.HeadlineLg"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Usage Limits" />
+                <TextView
+                    style="@style/Text.LabelLg"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="?attr/colorOnSurface"
+                    android:background="@drawable/bg_pill_outline"
+                    android:paddingHorizontal="@dimen/space_md"
+                    android:paddingVertical="@dimen/space_xs"
+                    android:text="Free Plan" />
+            </LinearLayout>
+            <TextView
+                style="@style/Text.LabelSm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_lg"
+                android:text="Resetting in 12 days" />
+
             <com.google.android.material.card.MaterialCardView
                 style="@style/Card.Surface"
                 android:layout_width="match_parent"
@@ -32,36 +61,46 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
-                    <TextView style="@style/Text.LabelSm" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CURRENT PLAN" />
-                    <TextView style="@style/Text.HeadlineLg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_md" android:text="Free" />
 
-                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Auto-reply rules — 4 / 10" />
+                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Auto-replies — 12 / 20" />
                     <ProgressBar
                         style="?android:attr/progressBarStyleHorizontal"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/space_sm"
-                        android:max="10"
-                        android:progress="4" />
-
-                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Messages this month — 62 / 100" />
-                    <ProgressBar
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="@dimen/space_sm"
-                        android:max="100"
-                        android:progress="62" />
-
-                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AI replies this month — 5 / 20" />
-                    <ProgressBar
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
                         android:max="20"
+                        android:progress="12" />
+
+                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Messages — 450 / 1,000" />
+                    <ProgressBar
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/space_sm"
+                        android:max="1000"
+                        android:progress="450" />
+
+                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AI Replies — 5 / 10" />
+                    <ProgressBar
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:max="10"
                         android:progress="5" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/Text.TitleLg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Need more power?" />
+            <TextView
+                style="@style/Text.BodyMd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_md"
+                android:text="Unlock unlimited potential and advanced AI features." />
 
             <!-- Billing toggle -->
             <LinearLayout
@@ -81,7 +120,7 @@
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Yearly (-30%)" />
+                    android:text="Yearly (-20%)" />
             </LinearLayout>
 
             <!-- Pro plan -->
@@ -95,7 +134,22 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
                     <TextView style="@style/Text.TitleLg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pro" />
-                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_sm" android:text="250 reply rules · 5,000 messages/mo · 1,000 AI replies/mo" />
+                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_sm" android:text="Perfect for growing brands" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="bottom"
+                        android:layout_marginBottom="@dimen/space_md">
+                        <TextView style="@style/Text.HeadlineLg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="?attr/colorPrimary" android:text="$4.99" />
+                        <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="/Month" />
+                    </LinearLayout>
+
+                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="2dp" android:text="✓  10,000 Messages/mo" />
+                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="2dp" android:text="✓  500 AI Power Replies" />
+                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_md" android:text="✓  Advanced Logic Steps" />
+
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_upgrade_pro"
                         style="@style/Button.Primary.Pill"
@@ -115,7 +169,23 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
                     <TextView style="@style/Text.TitleLg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Max" />
-                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_sm" android:text="2,000 reply rules · 50,000 messages/mo · 10,000 AI replies/mo" />
+                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_sm" android:text="The ultimate bot experience" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="bottom"
+                        android:layout_marginBottom="@dimen/space_md">
+                        <TextView style="@style/Text.HeadlineLg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="?attr/colorTertiary" android:text="$12.99" />
+                        <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="/Month" />
+                    </LinearLayout>
+
+                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="2dp" android:text="✓  Unlimited Messages" />
+                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="2dp" android:text="✓  Unlimited AI Replies" />
+                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="2dp" android:text="✓  Priority Server Processing" />
+                    <TextView style="@style/Text.BodyMd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/space_md" android:text="✓  API Webhook Access" />
+
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_upgrade_max"
                         style="@style/Button.Outlined.Pill"

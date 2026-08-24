@@ -54,15 +54,47 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Bot is currently stopped" />
+                            android:text="Running, listening for messages" />
                     </LinearLayout>
 
-                    <TextView
-                        style="@style/Text.BodyMd"
+                    <!-- Stat rows -->
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="@dimen/space_md"
-                        android:text="UI preview only — connecting to Telegram happens once the core logic is added back in." />
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="@dimen/space_xs">
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_marginEnd="@dimen/space_sm"
+                            android:src="@drawable/ic_check"
+                            android:tint="?attr/colorOnSurfaceVariant" />
+                        <TextView
+                            style="@style/Text.BodyMd"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="12 Auto-reply rules" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="@dimen/space_md">
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_marginEnd="@dimen/space_sm"
+                            android:src="@drawable/ic_star"
+                            android:tint="?attr/colorOnSurfaceVariant" />
+                        <TextView
+                            style="@style/Text.BodyMd"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="AI Replies: ON" />
+                    </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -76,6 +108,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginEnd="@dimen/space_sm"
+                            android:enabled="false"
                             android:text="Start Bot" />
 
                         <com.google.android.material.button.MaterialButton
@@ -84,7 +117,6 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:enabled="false"
                             android:text="Stop Bot" />
                     </LinearLayout>
                 </LinearLayout>
@@ -97,7 +129,7 @@
                 android:layout_marginBottom="@dimen/space_sm"
                 android:text="Manage your bot" />
 
-            <!-- Navigation grid: 2 columns -->
+            <!-- Navigation grid: 2 columns, 6 items matching the original design -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -120,22 +152,10 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:layout_marginBottom="@dimen/space_sm">
+                    <include layout="@layout/item_nav_card" android:id="@+id/card_file_links"
+                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:layout_marginEnd="@dimen/space_sm" />
                     <include layout="@layout/item_nav_card" android:id="@+id/card_ai_settings"
-                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                        android:layout_marginEnd="@dimen/space_sm" />
-                    <include layout="@layout/item_nav_card" android:id="@+id/card_bot_settings"
-                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginBottom="@dimen/space_sm">
-                    <include layout="@layout/item_nav_card" android:id="@+id/card_broadcast"
-                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                        android:layout_marginEnd="@dimen/space_sm" />
-                    <include layout="@layout/item_nav_card" android:id="@+id/card_plans"
                         android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
                 </LinearLayout>
 
@@ -143,15 +163,36 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
-                    <include layout="@layout/item_nav_card" android:id="@+id/card_file_links"
+                    <include layout="@layout/item_nav_card" android:id="@+id/card_broadcast"
                         android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                         android:layout_marginEnd="@dimen/space_sm" />
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:layout_weight="1" />
+                    <include layout="@layout/item_nav_card" android:id="@+id/card_plans"
+                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
                 </LinearLayout>
 
+            </LinearLayout>
+
+            <!-- Decorative quote, matching the original's empty-state micro-moment -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:alpha="0.4"
+                android:layout_marginTop="@dimen/space_xl"
+                android:paddingVertical="@dimen/space_lg">
+                <View
+                    android:layout_width="64dp"
+                    android:layout_height="2dp"
+                    android:background="?attr/colorOutlineVariant"
+                    android:layout_marginBottom="@dimen/space_md" />
+                <TextView
+                    style="@style/Text.BodyMd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textStyle="italic"
+                    android:gravity="center"
+                    android:text="&quot;Your bot is working hard while you relax.&quot;" />
             </LinearLayout>
 
         </LinearLayout>
